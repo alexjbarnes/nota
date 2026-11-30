@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Nota</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <nav id="chips">
+      <button id="chip-active" class="chip on">Notes &amp; lists</button>
+      <button id="chip-archived" class="chip">Archive</button>
+      <button id="chip-trash" class="chip">Trash</button>
+      <span class="spacer"></span>
+      <button id="add-btn" aria-label="Add note or list">＋</button>
+    </nav>
+    <div id="searchbar">
+      <span class="search-ico">🔍</span>
+      <input id="search" type="search" placeholder="Search notes, lists and tasks" autocomplete="off">
+    </div>
+    <main id="cards"></main>
+    <section id="listpage">
+      <header id="listpage-header">
+        <button id="lp-close" aria-label="Close list">←</button>
+        <input id="lp-title" type="text" placeholder="Untitled list" enterkeyhint="done">
+        <span id="lp-count"></span>
+        <button id="lp-pin" aria-label="Pin">📌</button>
+        <button id="lp-archive" aria-label="Archive">📦</button>
+        <button id="lp-menu" aria-label="More">⋮</button>
+      </header>
+      <div id="lp-selbar">
+        <button id="sel-exit" aria-label="Exit selection">✕</button>
+        <span id="sel-count"></span>
+        <span class="spacer"></span>
+        <button id="sel-complete" aria-label="Mark selected done">✓</button>
+        <button id="sel-delete" aria-label="Delete selected">🗑</button>
+      </div>
+      <div id="lp-body">
+        <div id="lp-rows" class="rows"></div>
+        <button id="lp-done-head" class="divider" hidden></button>
+        <div id="lp-done-rows" class="rows"></div>
+      </div>
+      <div id="lp-sheet" class="hidden">
+        <div class="sheet-head">
+          <button type="button" id="lp-sheet-close" aria-label="Close">✕</button>
+          <span>New task</span>
+        </div>
+        <form id="lp-addbar">
+          <input id="lp-add" type="text" placeholder="Add a task" autocomplete="off" enterkeyhint="done">
+        </form>
+      </div>
+      <button id="lp-fab" aria-label="Add a task">＋</button>
+    </section>
+    <section id="taskpage">
+      <header>
+        <button id="tp-close" aria-label="Back to list">←</button>
+        <button id="tp-undo" aria-label="Undo">↶</button>
+        <button id="tp-redo" aria-label="Redo">↷</button>
+        <span id="tp-listname"></span>
+        <span class="spacer"></span>
+        <button id="tp-promote" aria-label="Promote to task" hidden>⤴</button>
+        <button id="tp-delete" aria-label="Delete task">🗑</button>
+      </header>
+      <div id="tp-body">
+        <div class="trow title-row">
+          <input id="tp-done" type="checkbox">
+          <input id="tp-title" type="text" placeholder="Task name">
+          <button id="tp-star" aria-label="Favourite">☆</button>
+        </div>
+        <label class="trow due-wrap">
+          <span class="ticon">⏰</span>
+          <span id="tp-due-label" class="dim">Add due date</span>
+          <input id="tp-due" type="datetime-local">
+          <button type="button" id="tp-due-clear" aria-label="Clear due date" hidden>✕</button>
+        </label>
+        <div class="trow">
+          <textarea id="tp-note" placeholder="Add a note…"></textarea>
+        </div>
+        <div id="tp-steps"></div>
+        <div class="trow" id="tp-addstep-row">
+          <input id="tp-addstep" type="text" placeholder="＋ Add a step" enterkeyhint="done">
+        </div>
+      </div>
+    </section>
+    <section id="newsheet" aria-label="Add note or list">
+      <div class="new-card">
+        <div class="new-head">
+          <span>Add</span>
+          <button type="button" id="new-close" aria-label="Cancel">✕</button>
+        </div>
+        <button type="button" id="new-note" class="new-opt"><span class="new-ico">📝</span> Note</button>
+        <button type="button" id="new-list" class="new-opt"><span class="new-ico">☑️</span> List</button>
+      </div>
+    </section>
+    <section id="editor">
+      <header>
+        <button id="editor-close" aria-label="Save and close">←</button>
+        <button id="editor-undo" aria-label="Undo">↶</button>
+        <button id="editor-redo" aria-label="Redo">↷</button>
+        <span class="spacer"></span>
+        <button id="editor-pin" aria-label="Pin">📌</button>
+        <button id="editor-archive" aria-label="Archive">📦</button>
+        <button id="editor-menu" aria-label="More">⋮</button>
+      </header>
+      <div id="editor-find" class="hidden">
+        <input id="editor-find-input" type="search" placeholder="Find in note" autocomplete="off">
+        <button type="button" id="editor-find-close" aria-label="Close find">✕</button>
+      </div>
+      <div id="editor-labels"></div>
+      <input id="editor-title" type="text" placeholder="Title" autocomplete="off">
+      <div id="editor-reminder" class="hidden">
+        <span class="ticon">⏰</span>
+        <span id="editor-reminder-label" class="dim">Add reminder</span>
+        <input id="editor-reminder-input" type="datetime-local">
+        <button type="button" id="editor-reminder-clear" aria-label="Clear reminder" hidden>✕</button>
+      </div>
+      <div id="editor-text" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Note…"></div>
+      <div id="editor-labelbar" class="hidden">
+        <input id="editor-label" type="text" placeholder="Add label" enterkeyhint="done" autocomplete="off">
+      </div>
+      <div id="editor-format">
+        <button type="button" id="fmt-bold" aria-label="Bold"><b>B</b></button>
+        <button type="button" id="fmt-italic" aria-label="Italic"><i>I</i></button>
+        <button type="button" id="fmt-underline" aria-label="Underline"><u>U</u></button>
+        <button type="button" id="fmt-strike" aria-label="Strikethrough"><s>S</s></button>
+        <span class="fmt-sep"></span>
+        <button type="button" id="fmt-h1" aria-label="Heading 1">H1</button>
+        <button type="button" id="fmt-h2" aria-label="Heading 2">H2</button>
+        <span class="fmt-sep"></span>
+        <button type="button" id="fmt-ul" aria-label="Bulleted list">•</button>
+        <button type="button" id="fmt-ol" aria-label="Numbered list">1.</button>
+        <button type="button" id="fmt-clear" aria-label="Clear formatting">Clear</button>
+        <button type="button" id="fmt-normal" class="fmt-aa" aria-label="Normal text">Aa</button>
+      </div>
+    </section>
+    <section id="actionmenu">
+      <div class="menu-card">
+        <div id="menu-items"></div>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">"Nota"</string>
+    <string name="main_activity_title">"Nota"</string>
+    <string name="widget_description">"Your notes and lists, tickable from the home screen"</string>
+</resources>

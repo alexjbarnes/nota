@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:id="@+id/w_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/w_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/nota_text"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- Big touch targets: tapping the chevron/picker must not fall
+             through to the title, which opens the app. -->
+        <TextView
+            android:id="@+id/w_pick"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:paddingHorizontal="12dp"
+            android:text="▾"
+            android:textColor="@color/nota_dim"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/w_add"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:paddingHorizontal="12dp"
+            android:text="＋"
+            android:textColor="@color/nota_accent"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/w_settings"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:minWidth="40dp"
+            android:paddingHorizontal="8dp"
+            android:text="⚙"
+            android:textColor="@color/nota_dim"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/w_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp" />
+
+    <TextView
+        android:id="@+id/w_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:textColor="@color/nota_dim"
+        android:textSize="13sp"
+        android:visibility="gone" />
+</LinearLayout>

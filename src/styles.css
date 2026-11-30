@@ -1,0 +1,1178 @@
+:root {
+  --bg: #fafafa;
+  --card: #ffffff;
+  --text: #1b1b1f;
+  --dim: #8a8a90;
+  --line: #e3e3e6;
+  --accent: #2c6e49;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101014;
+    --card: #1b1b21;
+    --text: #ececed;
+    --dim: #7d7d85;
+    --line: #2a2a31;
+    --accent: #6fbf8f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem calc(2rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+}
+
+#chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+#chips .spacer {
+  flex: 1;
+}
+
+#add-btn {
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--dim);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font: inherit;
+}
+
+.chip.on {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Keep-style staggered grid: cards flow into as many columns as fit. */
+#cards {
+  column-width: 10rem;
+  column-gap: 0.75rem;
+}
+
+#cards .empty {
+  column-span: all;
+}
+
+.card {
+  position: relative;
+  break-inside: avoid;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+#searchbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.search-ico {
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+#search {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+.note-view {
+  cursor: pointer;
+}
+
+.note-title {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.note-body {
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-body ul,
+.note-body ol {
+  margin: 0.2rem 0;
+  padding-left: 1.2rem;
+}
+
+.note-body h1,
+.note-body h2 {
+  font-size: 1.05rem;
+  margin: 0.2rem 0 0;
+}
+
+.note-remind {
+  display: inline-block;
+  margin-top: 0.4rem;
+}
+
+.pin-mark {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  user-select: none;
+}
+
+.icon svg {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+}
+
+.card-menu {
+  display: block;
+  margin: 0.15rem 0 0 auto;
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  font-size: 1.15rem;
+  padding: 0 0.25rem;
+}
+
+.label-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+}
+
+.label-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 0.72rem;
+  padding: 0.1rem 0.5rem;
+}
+
+.note-edit {
+  width: 100%;
+  min-height: 4rem;
+  resize: vertical;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+/* Round To Do-style checkbox (appearance:none; SVG tick on check). */
+.row input[type='checkbox'] {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin: 0;
+  border: 2px solid var(--dim);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.row input[type='checkbox']:checked {
+  border-color: var(--accent);
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 0.9rem no-repeat;
+}
+
+.row > span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.row.done span {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+
+.row.sub {
+  padding-left: 2.25rem;
+}
+
+.row.dragging {
+  position: relative;
+  z-index: 5;
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}
+
+/* Long-press to drag/select: kill text selection and Android's long-press UI. */
+.row {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Selection mode: swap the header for the count + actions bar. */
+#lp-selbar {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+#listpage.selecting #lp-selbar {
+  display: flex;
+}
+
+#listpage.selecting #listpage-header {
+  display: none;
+}
+
+#lp-selbar .spacer {
+  flex: 1;
+}
+
+#lp-selbar span {
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+#lp-selbar button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.15rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.row.sel span {
+  color: var(--accent);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--dim);
+  font-size: 0.95rem;
+  padding: 0.9rem 0.2rem 0.5rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+#lp-done-rows[hidden] {
+  display: none;
+}
+
+.newrow {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.3rem 0;
+  border: none;
+  border-bottom: 1px dashed var(--line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  margin-top: 0.45rem;
+}
+
+.action {
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.15rem 0.3rem;
+  filter: grayscale(0);
+}
+
+.action.dim {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.empty {
+  text-align: center;
+  color: var(--dim);
+  padding: 3rem 0;
+}
+
+/* Add chooser: a small sheet over a dimmed feed. */
+#newsheet {
+  display: none;
+}
+
+#newsheet.open {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 30;
+  padding: 0 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+.new-card {
+  width: 100%;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.new-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.25rem 0.2rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.new-head button {
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  font-size: 1rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.new-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: left;
+}
+
+.new-ico {
+  font-size: 1.15rem;
+}
+
+/* Overlays hidden by default; [hidden] loses to these display rules, so
+   visibility is class-driven. */
+#editor,
+#listpage,
+#taskpage {
+  display: none;
+}
+
+#editor.open,
+#listpage.open,
+#taskpage.open {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  /* Above the sticky quick-add bar (z-index: 1). */
+  z-index: 10;
+  padding: env(safe-area-inset-top) 0.75rem env(safe-area-inset-bottom);
+}
+
+/* --- List page --- */
+
+#listpage header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+#lp-close {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.4rem;
+  padding: 0.1rem 0.4rem;
+}
+
+#lp-title {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0.2rem 0;
+}
+
+#lp-title:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+#lp-count {
+  flex: none;
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+
+#lp-body {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 -0.25rem;
+  padding: 0 0.25rem;
+}
+
+/* Rows sit on card colour against the page background and stay big. */
+#lp-body {
+  padding-top: 0.4rem;
+  /* Clear the FAB so it never covers the last row. */
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+#lp-body .row {
+  background: var(--card);
+  border-radius: 14px;
+  min-height: 3.4rem;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+#lp-body .row.dragging {
+  background: var(--card);
+}
+
+/* Hold feedback: the row rises but nothing is committed until the finger
+   moves clearly (drag) or lets go (selection). */
+#lp-body .row.lifted {
+  position: relative;
+  z-index: 4;
+  transform: scale(1.015);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.starbtn {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  font-size: 1.45rem;
+  padding: 0.2rem 0.1rem 0.2rem 0.4rem;
+}
+
+.starbtn.on {
+  color: var(--accent);
+}
+
+.starbtn.on .icon svg {
+  fill: var(--accent);
+}
+
+.grip .icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.menu-ico .icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.pin-mark .icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Always-visible reorder handle; dragging it starts a move immediately. */
+.grip {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  opacity: 0.6;
+  font-size: 1.1rem;
+  padding: 0.2rem 0.1rem 0.2rem 0.35rem;
+  touch-action: none;
+}
+
+#lp-pin,
+#lp-archive,
+#lp-menu {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.1rem;
+  padding: 0.1rem 0.35rem;
+}
+
+/* FAB bottom-right opens the add-task sheet. */
+#lp-fab {
+  position: absolute;
+  right: 1.1rem;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom));
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.7rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+}
+
+/* Full-screen modal so opening the keyboard never scrolls the list behind. */
+#lp-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  padding: env(safe-area-inset-top) 1rem calc(1rem + env(safe-area-inset-bottom));
+  z-index: 6;
+}
+
+#lp-sheet.hidden {
+  display: none;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  color: var(--dim);
+}
+
+#lp-addbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#lp-add {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.15rem;
+  padding: 0.6rem 0;
+}
+
+#lp-add:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+#lp-sheet-close {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.3rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.sum-view {
+  cursor: pointer;
+}
+
+.sum-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.sum-count {
+  color: var(--dim);
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+/* Colour dots: header picker, swatches, summary dots. */
+.cdot {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  padding: 0;
+  cursor: pointer;
+}
+
+.cdot.nocolour {
+  background: transparent;
+}
+
+.palette {
+  position: absolute;
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  z-index: 20;
+}
+
+#listpage header {
+  position: relative;
+}
+
+.hidden {
+  display: none;
+}
+
+.due {
+  flex: none;
+  color: var(--accent);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.due.overdue {
+  color: #e0564f;
+}
+
+/* Task detail page: To Do-style option rows on the page background. */
+#taskpage header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  color: var(--dim);
+}
+
+#taskpage header button,
+.trow button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.2rem;
+  padding: 0.2rem 0.4rem;
+}
+
+#taskpage .spacer {
+  flex: 1;
+}
+
+.trow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.trow input[type='checkbox'] {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin: 0;
+  border: 2px solid var(--dim);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.trow input[type='checkbox']:checked {
+  border-color: var(--accent);
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 0.9rem no-repeat;
+}
+
+.trow input[type='text'],
+.trow input[type='datetime-local'],
+.trow textarea {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  padding: 0.2rem 0;
+}
+
+.trow input:focus,
+.trow textarea:focus {
+  outline: none;
+}
+
+.title-row {
+  padding: 0.9rem 0.2rem;
+}
+
+#tp-title {
+  font-size: 1.2rem;
+}
+
+#tp-star {
+  color: var(--dim);
+  font-size: 1.45rem;
+}
+
+#tp-star.on {
+  color: var(--accent);
+}
+
+.ticon {
+  flex: none;
+}
+
+/* Due date: invisible datetime picker covering a friendly label. */
+.due-wrap {
+  position: relative;
+}
+
+#tp-due {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: none;
+  cursor: pointer;
+}
+
+#tp-due-label.dim {
+  color: var(--dim);
+}
+
+#tp-due-clear {
+  position: relative;
+  z-index: 2;
+}
+
+.trow[hidden] {
+  display: none;
+}
+
+#tp-note {
+  min-height: 3rem;
+  resize: none;
+}
+
+.trow.step {
+  padding-left: 0.4rem;
+}
+
+.trow.step.done span {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+
+.trow.step span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+#tp-addstep {
+  color: var(--dim);
+}
+
+#tp-addstep:not(:placeholder-shown),
+#tp-addstep:focus {
+  color: var(--text);
+}
+
+#editor header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0;
+}
+
+#editor header .spacer {
+  flex: 1;
+}
+
+#editor header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+#editor-close {
+  width: 2rem;
+  background: transparent;
+  font-size: 1.5rem;
+}
+
+#editor-find {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+
+#editor-find.hidden {
+  display: none;
+}
+
+#editor-find input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+#editor-find button {
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  font-size: 1.1rem;
+  padding: 0.3rem;
+}
+
+#editor-reminder {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  padding: 0.3rem 0.25rem;
+}
+
+#editor-reminder.hidden {
+  display: none;
+}
+
+#editor-reminder .ticon {
+  color: var(--dim);
+}
+
+#editor-reminder-label {
+  font-size: 0.9rem;
+}
+
+#editor-reminder-label.dim {
+  color: var(--dim);
+}
+
+#editor-reminder-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+#editor-reminder-clear {
+  position: relative;
+  z-index: 2;
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  font-size: 0.95rem;
+  padding: 0.2rem 0.4rem;
+}
+
+#editor-undo,
+#editor-redo,
+#tp-undo,
+#tp-redo {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.6rem;
+  padding: 0.3rem 0.7rem;
+}
+
+#editor-undo,
+#editor-redo {
+  font-size: 1.25rem;
+  padding: 0.3rem 0.45rem;
+}
+
+#editor-undo:disabled,
+#editor-redo:disabled,
+#tp-undo:disabled,
+#tp-redo:disabled {
+  color: var(--dim);
+  opacity: 0.5;
+}
+
+#editor-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.15rem 0.25rem;
+}
+
+#editor-title {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  padding: 0.35rem 0.25rem;
+  outline: none;
+}
+
+#editor-title::placeholder,
+#editor-text::placeholder {
+  color: var(--dim);
+}
+
+#editor-text {
+  flex: 1;
+  overflow-y: auto;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  padding: 0.25rem 0.25rem 4.6rem;
+  white-space: pre-wrap;
+  outline: none;
+}
+
+#editor-text:empty::before {
+  content: attr(data-placeholder);
+  color: var(--dim);
+}
+
+#editor-text ul,
+#editor-text ol {
+  margin: 0.2rem 0;
+  padding-left: 1.4rem;
+}
+
+#editor-format {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--kb-inset, 0px) + env(safe-area-inset-bottom) + 0.6rem);
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: calc(100vw - 1.5rem);
+  margin: 0;
+  padding: 0.25rem;
+  overflow-x: auto;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  scrollbar-width: none;
+}
+
+#editor-format::-webkit-scrollbar {
+  display: none;
+}
+
+#editor-format button {
+  flex: none;
+  min-width: 2.3rem;
+  height: 2.3rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0 0.4rem;
+}
+
+.fmt-sep {
+  flex: none;
+  width: 1px;
+  height: 1.4rem;
+  margin: 0 0.3rem;
+  background: var(--line);
+}
+
+#fmt-normal.fmt-aa {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+#editor-text h1 {
+  font-size: 1.5rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+#editor-text h2 {
+  font-size: 1.25rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+#editor-labelbar {
+  padding: 0.35rem 0.25rem;
+  margin-bottom: 4rem;
+}
+
+#editor-label {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--accent);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  padding: 0.35rem 0;
+  outline: none;
+}
+
+/* ⋮ popup menu, anchored next to the control that opened it. */
+#actionmenu {
+  display: none;
+}
+
+#actionmenu.open {
+  position: fixed;
+  inset: 0;
+  display: block;
+  background: rgba(0, 0, 0, 0.12);
+  z-index: 40;
+}
+
+.menu-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.menu-head {
+  padding: 0.55rem 0.8rem 0.45rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.menu-divider {
+  height: 1px;
+  margin: 0.3rem 0.5rem;
+  background: var(--line);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.menu-item:active {
+  background: var(--bg);
+}
+
+.menu-item.danger {
+  color: #d0564f;
+}
+
+.menu-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+

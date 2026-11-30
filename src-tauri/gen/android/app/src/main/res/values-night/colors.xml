@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nota_card">#FF1B1B21</color>
+    <color name="nota_text">#FFECECED</color>
+    <color name="nota_dim">#FF7D7D85</color>
+    <color name="nota_accent">#FF6FBF8F</color>
+</resources>
